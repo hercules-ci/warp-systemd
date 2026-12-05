@@ -36,3 +36,4 @@ executable warp-systemd-example
                      , warp-systemd
   hs-source-dirs:      example
   main-is:             Main.hs
+  ghc-options:         -threaded

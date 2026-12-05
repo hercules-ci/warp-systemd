@@ -41,7 +41,16 @@
 
             echo "Welcome to the dev shell!"
           '';
-          nativeBuildInputs = o.nativeBuildInputs ++ [ pkgs.haskellPackages.releaser ];
+          nativeBuildInputs = o.nativeBuildInputs ++ [
+            # 0.3.0.3 builds with Cabal 3.14; remove when Nixpkgs has it
+            (pkgs.haskellPackages.callHackageDirect
+              {
+                pkg = "releaser";
+                ver = "0.3.0.3";
+                sha256 = "sha256-knrBM1eaza8Ezg7NDCy0s/M+Yu0PamrI/b3qaonxQ/M=";
+              }
+              { })
+          ];
         });
 
         packages.default = config.packages.project-warp-systemd;
